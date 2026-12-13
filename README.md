@@ -5,19 +5,23 @@
 # Namma Metro MCP (unofficial)
 
 An MCP server for Bengaluru's Namma Metro: route planning, fares, next trains and
-first/last trains. No API key, no network calls at runtime; everything is read
-from `namma_metro.json`.
+first/last trains. 
 
 Covers the Purple, Green, Yellow and Pink (Kalena Agrahara to S.G. Palya) lines,
 88 stations, feed version 2026-12-05.
 
-## Use it: one link, nothing to install
+## Paste into coding agents
 
-**`https://nammametromcp.vercel.app/mcp`**
+```bash
+Set up the MCP server as a remote Streamable HTTP server named "namma-metro" using this endpoint:
 
-- **Claude** (web, desktop, mobile): Settings → Connectors → Add custom connector → paste the link.
-- **ChatGPT**: Settings → Apps & Connectors → Advanced → turn on developer mode → Create → paste the link, authentication "No authentication".
-- **Claude Code**: `claude mcp add --transport http namma-metro https://nammametromcp.vercel.app/mcp`
+https://nammametromcp.vercel.app/mcp
+
+Handle authentication if required, configure it in the available environment, discover its available tools, and verify connectivity with a successful test tool call.
+```
+
+
+
 
 Then just ask: *"How do I get from Indiranagar to Electronic City at 6pm?"*
 
