@@ -1,4 +1,8 @@
-# Namma Metro MCP
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="Animated banner: a commuter on a Namma Metro platform asks their phone for a route, the screen shows the Purple Line from Indiranagar to Majestic, and the metro departs">
+</p>
+
+# Namma Metro MCP (unofficial)
 
 An MCP server for Bengaluru's Namma Metro: route planning, fares, next trains and
 first/last trains. No API key, no network calls at runtime; everything is read
@@ -6,6 +10,16 @@ from `namma_metro.json`.
 
 Covers the Purple, Green, Yellow and Pink (Kalena Agrahara to S.G. Palya) lines,
 88 stations, feed version 2026-12-05.
+
+## Use it: one link, nothing to install
+
+**`https://nammametromcp.vercel.app/mcp`**
+
+- **Claude** (web, desktop, mobile): Settings → Connectors → Add custom connector → paste the link.
+- **ChatGPT**: Settings → Apps & Connectors → Advanced → turn on developer mode → Create → paste the link, authentication "No authentication".
+- **Claude Code**: `claude mcp add --transport http namma-metro https://nammametromcp.vercel.app/mcp`
+
+Then just ask: *"How do I get from Indiranagar to Electronic City at 6pm?"*
 
 ## Tools
 
@@ -22,7 +36,7 @@ Covers the Purple, Green, Yellow and Pink (Kalena Agrahara to S.G. Palya) lines,
 Station arguments accept everyday names (`Majestic`, `MG Road`, `KR Puram`,
 `Silk Board`), official names, or station codes. Times are IST, 24-hour.
 
-## Install and run
+## Run it locally
 
 Needs Python 3.10+.
 
@@ -32,9 +46,7 @@ python server.py          # stdio
 python -m pytest -q       # optional: run the tests (pip install pytest)
 ```
 
-### Claude Desktop / Cursor
-
-Add to the client's MCP config (use absolute paths):
+For Claude Desktop or Cursor, add to the client's MCP config (absolute path):
 
 ```json
 {
@@ -47,28 +59,13 @@ Add to the client's MCP config (use absolute paths):
 }
 ```
 
-### Claude Code
+## Host your own copy (Vercel)
 
-```bash
-claude mcp add namma-metro -- python /absolute/path/to/namma-metro-mcp/server.py
-```
-
-### Host it as a link (Vercel)
-
-Gives you a URL anyone can add to Claude or ChatGPT, with nothing to install.
-
-1. Push this repo to GitHub, then on vercel.com: **Add New → Project → Import** it.
-   No settings to change; `vercel.json` routes every request to `api/index.py`.
-2. Your server is at `https://<project>.vercel.app/mcp` (the bare domain shows an
-   info message).
-3. Add it:
-   - **Claude**: Settings → Connectors → Add custom connector → paste the `/mcp` URL.
-   - **ChatGPT**: Settings → Apps & Connectors → enable developer mode → create a
-     connector with the `/mcp` URL, authentication "No authentication".
-
-It runs stateless with JSON responses, which suits serverless; there is no auth
-because every tool is a read-only lookup. To test the HTTP mode locally:
-`uvicorn server:app --port 8000`, then connect a client to `http://localhost:8000/mcp`.
+Import this repo on vercel.com (**Add New → Project**); no settings to change, as
+`vercel.json` routes every request to `api/index.py`. Your server is then at
+`https://<project>.vercel.app/mcp`. It runs stateless with JSON responses and no
+auth, since every tool is a read-only lookup. To try the HTTP mode locally:
+`uvicorn server:app --port 8000`, then connect to `http://localhost:8000/mcp`.
 
 ## Updating the data
 
