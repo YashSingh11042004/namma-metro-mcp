@@ -170,14 +170,22 @@ async def app(scope, receive, send):
     if scope["type"] != "http":
         return
 
-    if scope["path"] in ("", "/") and scope["method"] in ("GET", "HEAD"):
-        body = (
-            b"Namma Metro MCP server. Add this site's URL followed by /mcp as a custom "
-            b"connector in Claude or ChatGPT.\n"
-        )
-        await send({"type": "http.response.start", "status": 200,
-                    "headers": [(b"content-type", b"text/plain; charset=utf-8")]})
-        await send({"type": "http.response.body", "body": body})
+    # Decide GETs by headers, not path: behind Vercel's rewrite the path is /api/index.
+    if scope["method"] in ("GET", "HEAD"):
+        accept = dict(scope["headers"]).get(b"accept", b"")
+        if b"text/event-stream" in accept:
+            # An MCP client asking for a standalone SSE stream. A stateless server has
+            # nothing to push, and an open stream would hold the function until timeout.
+            # The spec allows 405 here; clients carry on with POST.
+            status, body = 405, b"Method Not Allowed\n"
+        else:
+            status, body = 200, (
+                b"Namma Metro MCP server. Add https://nammametromcp.vercel.app/mcp as a "
+                b"custom connector in Claude or ChatGPT.\n"
+            )
+        headers = [(b"content-type", b"text/plain; charset=utf-8"), (b"allow", b"POST")]
+        await send({"type": "http.response.start", "status": status, "headers": headers})
+        await send({"type": "http.response.body", "body": b"" if scope["method"] == "HEAD" else body})
         return
 
     # host="0.0.0.0" keeps the SDK's localhost-only Host check off: this is a public server.
