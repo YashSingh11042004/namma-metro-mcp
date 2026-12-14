@@ -101,8 +101,9 @@ def next_trains(
         "from_time": when.strftime("%Y-%m-%d %H:%M"),
         "trains": trains,
         "note": (
-            "No more trains today; these are the next trains, on the following day."
-            if trains and all("(+1 day)" in t["departs"] for t in trains)
+            "No more trains on this service day." if not trains
+            else "No more trains today; these are the next trains, on the following day."
+            if all("(+1 day)" in t["departs"] for t in trains)
             else metro.meta["note"]
         ),
     }
